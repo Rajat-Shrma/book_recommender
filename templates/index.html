@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Book Recommendation System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="desk">
+
+<p class="eyebrow">Reference Desk &middot; Catalog No. 004</p>
+
+<h1>Book Recommendation System</h1>
+
+<p class="subtitle">
+Hand us a title you loved. We'll pull cards for what to read next.
+</p>
+
+<form method="post" class="slip">
+
+<span class="slip-hole"></span>
+<span class="slip-hole"></span>
+
+<div class="slip-field">
+<label for="book">Title</label>
+<input
+id="book"
+type="text"
+name="book"
+placeholder="e.g. The Left Hand of Darkness"
+required>
+</div>
+
+<button type="submit">
+<span>Recommend</span>
+</button>
+
+</form>
+
+</div>
+
+{% if books %}
+
+<div class="results">
+
+<div class="results-head">
+<h2 class="results-title">Pulled for you</h2>
+<span class="results-count">{{ books|length }} card{{ 's' if books|length != 1 else '' }}</span>
+</div>
+
+<div class="cards">
+
+{% for book in books %}
+
+<div class="card">
+
+<div class="spine spine-{{ loop.index0 % 6 }}"></div>
+
+<div class="card-image">
+<img src="{{book.image}}" alt="{{book.title}}">
+<span class="stamp">Recommended</span>
+</div>
+
+<div class="card-content">
+
+<h3>{{book.title}}</h3>
+
+<p>{{book.author}}</p>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
